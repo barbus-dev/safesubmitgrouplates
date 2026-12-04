@@ -1,0 +1,166 @@
+Run started:2026-12-04 04:34:57.425571+00:00
+
+Test results:
+>> Issue: [B403:blacklist] Consider possible security implications associated with pickle module.
+   Severity: Low   Confidence: High
+   CWE: CWE-502 (https://cwe.mitre.org/data/definitions/502.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b403-import-pickle
+   Location: .\safesubmit_v0.py:13:0
+12	import os
+13	import pickle
+14	import sqlite3
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'safesubmit-dev-secret-123'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: .\safesubmit_v0.py:33:11
+32	# V11: SECRET_KEY cố định yếu và cookie phiên thiếu cờ bảo vệ
+33	app.config["SECRET_KEY"] = "safesubmit-dev-secret-123"  # V11
+34	app.config["SESSION_COOKIE_HTTPONLY"] = False  # V11
+
+--------------------------------------------------
+>> Issue: [B324:hashlib] Use of weak MD5 hash for security. Consider usedforsecurity=False
+   Severity: High   Confidence: High
+   CWE: CWE-327 (https://cwe.mitre.org/data/definitions/327.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b324_hashlib.html
+   Location: .\safesubmit_v0.py:65:11
+64	    """Băm mật khẩu bằng MD5 không muối."""
+65	    return hashlib.md5(password.encode("utf-8")).hexdigest()  # V03
+66	
+
+--------------------------------------------------
+>> Issue: [B704:markupsafe_markup_xss] Potential XSS with ``markupsafe.Markup`` detected. Do not use ``Markup`` on untrusted data.
+   Severity: Medium   Confidence: High
+   CWE: CWE-79 (https://cwe.mitre.org/data/definitions/79.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b704_markupsafe_markup_xss.html
+   Location: .\safesubmit_v0.py:208:53
+207	    inner = render_template_string(body_template, **context)
+208	    return render_template_string(BASE_HTML, content=Markup(inner))
+209	
+
+--------------------------------------------------
+>> Issue: [B704:markupsafe_markup_xss] Potential XSS with ``markupsafe.Markup`` detected. Do not use ``Markup`` on untrusted data.
+   Severity: Medium   Confidence: High
+   CWE: CWE-79 (https://cwe.mitre.org/data/definitions/79.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b704_markupsafe_markup_xss.html
+   Location: .\safesubmit_v0.py:245:24
+244	                "filename": sub["filename"],
+245	                "note": Markup(sub["note"]),  # V02
+246	                "score": sub["score"],
+
+--------------------------------------------------
+>> Issue: [B704:markupsafe_markup_xss] Potential XSS with ``markupsafe.Markup`` detected. Do not use ``Markup`` on untrusted data.
+   Severity: Medium   Confidence: High
+   CWE: CWE-79 (https://cwe.mitre.org/data/definitions/79.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b704_markupsafe_markup_xss.html
+   Location: .\safesubmit_v0.py:247:27
+246	                "score": sub["score"],
+247	                "comment": Markup(sub["comment"]),  # V02
+248	                "submitted_at": sub["submitted_at"],
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Low
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: .\safesubmit_v0.py:394:12
+393	        query = (
+394	            f"SELECT id, username, role, active FROM users "  # V01
+395	            f"WHERE username = '{username}' AND password_hash = '{pw_hash}'"  # V01
+396	        )
+
+--------------------------------------------------
+>> Issue: [B704:markupsafe_markup_xss] Potential XSS with ``markupsafe.Markup`` detected. Do not use ``Markup`` on untrusted data.
+   Severity: Medium   Confidence: High
+   CWE: CWE-79 (https://cwe.mitre.org/data/definitions/79.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b704_markupsafe_markup_xss.html
+   Location: .\safesubmit_v0.py:593:15
+592	    # V02: Render trực tiếp ghi chú và nhận xét vào HTML
+593	    raw_note = Markup(sub["note"])  # V02
+594	    raw_comment = Markup(sub["comment"])  # V02
+
+--------------------------------------------------
+>> Issue: [B704:markupsafe_markup_xss] Potential XSS with ``markupsafe.Markup`` detected. Do not use ``Markup`` on untrusted data.
+   Severity: Medium   Confidence: High
+   CWE: CWE-79 (https://cwe.mitre.org/data/definitions/79.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b704_markupsafe_markup_xss.html
+   Location: .\safesubmit_v0.py:594:18
+593	    raw_note = Markup(sub["note"])  # V02
+594	    raw_comment = Markup(sub["comment"])  # V02
+595	
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Low
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: .\safesubmit_v0.py:671:8
+670	    sql = (
+671	        "SELECT s.*, u.username AS student_name, a.title AS assignment_title "
+672	        "FROM submissions s "
+673	        "JOIN users u ON s.student_id = u.id "
+674	        "JOIN assignments a ON s.assignment_id = a.id "
+675	        f"WHERE u.username LIKE '%{q}%' OR s.note LIKE '%{q}%' "  # V01
+676	        "ORDER BY s.id DESC"
+677	    )
+
+--------------------------------------------------
+>> Issue: [B704:markupsafe_markup_xss] Potential XSS with ``markupsafe.Markup`` detected. Do not use ``Markup`` on untrusted data.
+   Severity: Medium   Confidence: High
+   CWE: CWE-79 (https://cwe.mitre.org/data/definitions/79.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b704_markupsafe_markup_xss.html
+   Location: .\safesubmit_v0.py:682:12
+681	    # V02: Render thẳng từ khóa tìm kiếm và ghi chú vào HTML (XSS)
+682	    raw_q = Markup(q)  # V02
+683	    results = [
+
+--------------------------------------------------
+>> Issue: [B704:markupsafe_markup_xss] Potential XSS with ``markupsafe.Markup`` detected. Do not use ``Markup`` on untrusted data.
+   Severity: Medium   Confidence: High
+   CWE: CWE-79 (https://cwe.mitre.org/data/definitions/79.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b704_markupsafe_markup_xss.html
+   Location: .\safesubmit_v0.py:688:20
+687	            "assignment_title": r["assignment_title"],
+688	            "note": Markup(r["note"]),  # V02
+689	            "score": r["score"],
+
+--------------------------------------------------
+>> Issue: [B301:blacklist] Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue.
+   Severity: Medium   Confidence: High
+   CWE: CWE-502 (https://cwe.mitre.org/data/definitions/502.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b301-pickle
+   Location: .\safesubmit_v0.py:805:11
+804	    # V08: Deserialization không an toàn dùng pickle.loads trên dữ liệu tải lên
+805	    data = pickle.loads(raw_bytes)  # V08
+806	
+
+--------------------------------------------------
+>> Issue: [B201:flask_debug_true] A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.
+   Severity: High   Confidence: Medium
+   CWE: CWE-94 (https://cwe.mitre.org/data/definitions/94.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b201_flask_debug_true.html
+   Location: .\safesubmit_v0.py:927:4
+926	    init_db()
+927	    app.run(host="127.0.0.1", port=5000, debug=True)  # V10
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 774
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 2
+		Medium: 10
+		High: 2
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 2
+		Medium: 2
+		High: 10
+Files skipped (0):

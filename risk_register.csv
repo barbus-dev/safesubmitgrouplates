@@ -1,5 +1,7 @@
 id,risk_business_language,P,T,rank,owner,target_lab
-R01,"Sinh vien xem hoac tai bai nop va diem so cua sinh vien khac qua IDOR hoac lo hong tim kiem SQLi",4,5,20,Team,Lab2
-R02,"Chiem quyen tai khoan giang vien/admin do bam mat khau MD5 yeu, SECRET_KEY co dinh va thieu CSRF",4,5,20,Team,Lab2
+R01,"Sinh vien xem hoac tai bai nop va diem so cua sinh vien khac qua IDOR hoac lo hong tim kiem SQLi",4,5,20,Team,Lab3
+R02,"Chiem quyen tai khoan giang vien/admin do bam mat khau MD5 yeu, SECRET_KEY co dinh va thieu CSRF",4,5,20,Team,Lab3
 R03,"Ghi de tep hoac lo du lieu he thong qua Path Traversal, TOCTOU va upload khong gioi han",3,5,15,Team,Lab3
 R04,"Thuc thi ma tuy y hoac sai lech diem so qua pickle.loads, format string, XSS, CSV Injection va race condition",3,5,15,Team,Lab4
+R05,"Vuot gioi han 3 lan nop bai bang tranh chap dong thoi hoac thieu audit log cho thay doi quan trong",3,4,12,Team,Lab4
+R06,"Mo ho phan quyen giang vien theo lop hoc dan den giang vien xem/cham nham bai lop khac neu mo rong he thong",2,4,8,Team,Lab3
