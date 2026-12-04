@@ -1,0 +1,7 @@
+flask
+pytest
+pytest-cov
+hypothesis
+ruff
+bandit
+pip-audit
